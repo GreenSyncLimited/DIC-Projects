@@ -217,31 +217,38 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Project Name'] !== null ? autolinker.link(String(feature.properties['Project Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Project Name</th>\
+                        <td class="visible-with-data" id="Project Name">' + (feature.properties['Project Name'] !== null ? autolinker.link(String(feature.properties['Project Name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Project Type'] !== null ? autolinker.link(String(feature.properties['Project Type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Project Type</th>\
+                        <td class="visible-with-data" id="Project Type">' + (feature.properties['Project Type'] !== null ? autolinker.link(String(feature.properties['Project Type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Location'] !== null ? autolinker.link(String(feature.properties['Location']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Location</th>\
+                        <td class="visible-with-data" id="Location">' + (feature.properties['Location'] !== null ? autolinker.link(String(feature.properties['Location']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['LGA'] !== null ? autolinker.link(String(feature.properties['LGA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">LGA</th>\
+                        <td class="visible-with-data" id="LGA">' + (feature.properties['LGA'] !== null ? autolinker.link(String(feature.properties['LGA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Photo'] !== null ? '<img src="images/' + String(feature.properties['Photo']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Sector'] !== null ? autolinker.link(String(feature.properties['Sector']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Sector</th>\
+                        <td class="visible-with-data" id="Sector">' + (feature.properties['Sector'] !== null ? autolinker.link(String(feature.properties['Sector']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['State'] !== null ? autolinker.link(String(feature.properties['State']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">State</th>\
+                        <td class="visible-with-data" id="State">' + (feature.properties['State'] !== null ? autolinker.link(String(feature.properties['State']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Photo 2'] !== null ? '<img src="images/' + String(feature.properties['Photo 2']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Project year'] !== null ? autolinker.link(String(feature.properties['Project year']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Project year</th>\
+                        <td class="visible-with-data" id="Project year">' + (feature.properties['Project year'] !== null ? autolinker.link(String(feature.properties['Project year']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -303,19 +310,6 @@
         });
         lay.addTo(map);
         setBounds();
-        var i = 0;
-        layer_Yobe_LGAs_Boundary_1.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['lganame'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['lganame']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Yobe_LGAs_Boundary_1'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
         map.addControl(new L.Control.Search({
             layer: layer_DICprojectss_2,
             initial: false,
