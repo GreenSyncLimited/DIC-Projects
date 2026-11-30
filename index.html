@@ -15,8 +15,8 @@
         <link rel="stylesheet" href="./custom_code/custom.css">
         <style>
         #map {
-            width: 919px;
-            height: 843px;
+            width: 843px;
+            height: 838px;
         }
         </style>
         <title></title>
@@ -57,7 +57,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[9.36965683398194,8.604456772534267],[12.078029925584994,11.557581772534267]]);
+        }).fitBounds([[9.120912597066757,8.56394298115942],[15.053486051334703,14.531998334077292]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -240,6 +240,9 @@
                     <tr>\
                         <td colspan="2">' + (feature.properties['Photo 2'] !== null ? '<img src="images/' + String(feature.properties['Photo 2']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
                     </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Project year'] !== null ? autolinker.link(String(feature.properties['Project year']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -252,7 +255,7 @@
             return {
                 pane: 'pane_DICprojectss_2',
                 shape: 'diamond',
-                radius: 8.8,
+                radius: 6.0,
                 opacity: 1,
                 color: 'rgba(128,17,25,1.0)',
                 dashArray: '',
@@ -261,7 +264,7 @@
                 weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(219,30,42,1.0)',
+                fillColor: 'rgba(0,0,0,1.0)',
                 interactive: true,
             }
         }
@@ -300,6 +303,19 @@
         });
         lay.addTo(map);
         setBounds();
+        var i = 0;
+        layer_Yobe_LGAs_Boundary_1.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['lganame'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['lganame']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Yobe_LGAs_Boundary_1'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
         map.addControl(new L.Control.Search({
             layer: layer_DICprojectss_2,
             initial: false,
@@ -310,6 +326,16 @@
         } else {
             document.getElementsByClassName('search-button')[1].className += ' fa fa-binoculars';
         }
+        resetLabels([layer_Yobe_LGAs_Boundary_1]);
+        map.on("zoomend", function(){
+            resetLabels([layer_Yobe_LGAs_Boundary_1]);
+        });
+        map.on("layeradd", function(){
+            resetLabels([layer_Yobe_LGAs_Boundary_1]);
+        });
+        map.on("layerremove", function(){
+            resetLabels([layer_Yobe_LGAs_Boundary_1]);
+        });
         </script>
         <script src="./custom_code/custom.js"></script>
     </body>
